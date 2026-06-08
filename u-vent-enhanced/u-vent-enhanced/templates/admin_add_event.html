@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}{% if form_mode == 'edit' %}Edit Event{% else %}Add Event{% endif %} | U-Vent{% endblock %}
+{% block content %}
+<section class="container">
+    <div class="page-header mb-4">
+        <h1 class="fw-bold">{% if form_mode == 'edit' %}Edit Event{% else %}Add New Event{% endif %}</h1>
+        <p class="text-muted mb-0">Use this form to manage event details visible on the student portal.</p>
+    </div>
+
+    <div class="shadow-sm rounded-4 bg-white p-4">
+        <form method="post" id="eventForm" novalidate>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label" for="title">Event Title</label>
+                    <input class="form-control" type="text" id="title" name="title" value="{{ event.title if event else '' }}" required>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label" for="category">Category</label>
+                    {% set selected_category = event.category if event else '' %}
+                    <select class="form-select" id="category" name="category" required>
+                        <option value="">Select category</option>
+                        <option value="Technical" {% if selected_category == 'Technical' %}selected{% endif %}>Technical</option>
+                        <option value="Non-Technical" {% if selected_category == 'Non-Technical' %}selected{% endif %}>Non-Technical</option>
+                        <option value="Sports" {% if selected_category == 'Sports' %}selected{% endif %}>Sports</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label" for="event_type">Type</label>
+                    <input class="form-control" type="text" id="event_type" name="event_type" value="{{ event.event_type if event else '' }}" placeholder="Hackathon / Workshop" required>
+                </div>
+                <div class="col-12">
+                    <label class="form-label" for="description">Description</label>
+                    <textarea class="form-control" id="description" name="description" rows="4" required>{{ event.description if event else '' }}</textarea>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label" for="date">Date</label>
+                    <input class="form-control" type="date" id="date" name="date" value="{{ event.date if event else '' }}" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label" for="time">Time</label>
+                    <input class="form-control" type="time" id="time" name="time" value="{{ event.time if event else '' }}" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label" for="venue">Venue</label>
+                    <input class="form-control" type="text" id="venue" name="venue" value="{{ event.venue if event else '' }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="registration_deadline">Registration Deadline</label>
+                    <input class="form-control" type="date" id="registration_deadline" name="registration_deadline" value="{{ event.registration_deadline if event else '' }}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="max_participants">Maximum Participants</label>
+                    <input class="form-control" type="number" id="max_participants" name="max_participants" min="1" value="{{ event.max_participants if event and event.max_participants else '' }}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="rules">Rules</label>
+                    <textarea class="form-control" id="rules" name="rules" rows="3">{{ event.rules if event else '' }}</textarea>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="prizes">Prizes</label>
+                    <textarea class="form-control" id="prizes" name="prizes" rows="3">{{ event.prizes if event else '' }}</textarea>
+                </div>
+            </div>
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-primary">{% if form_mode == 'edit' %}Update Event{% else %}Create Event{% endif %}</button>
+                <a href="{{ url_for('admin_events') }}" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

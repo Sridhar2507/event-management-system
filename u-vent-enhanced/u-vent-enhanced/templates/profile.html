@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Profile | U-Vent{% endblock %}
+{% block content %}
+<section class="container">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h1 class="fw-bold mb-1">My Profile</h1>
+            <p class="text-muted mb-0">View the events you have joined through U-Vent.</p>
+        </div>
+        <a href="{{ url_for('events_page') }}" class="btn btn-primary">Explore More Events</a>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="profile-summary p-4 rounded-4 shadow-sm bg-white">
+                <h4 class="fw-semibold">{{ current_user.name }}</h4>
+                <p class="mb-1"><strong>Email:</strong> {{ current_user.email }}</p>
+                <p class="mb-1"><strong>Department:</strong> {{ current_user.department or 'Not provided' }}</p>
+                <p class="mb-0"><strong>Contact:</strong> {{ current_user.contact or 'Not provided' }}</p>
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="profile-summary p-4 rounded-4 shadow-sm bg-white">
+                <h4 class="fw-semibold mb-3">Registered Events</h4>
+                {% if registrations %}
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Event</th>
+                                <th>Date</th>
+                                <th>Venue</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for event in registrations %}
+                            <tr>
+                                <td>
+                                    <div class="fw-semibold">{{ event.title }}</div>
+                                    <div class="small text-muted">{{ event.category }} | {{ event.event_type }}</div>
+                                </td>
+                                <td>{{ event.date }} at {{ event.time }}</td>
+                                <td>{{ event.venue }}</td>
+                                <td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('event_detail', event_id=event.id) }}">View</a></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <p class="text-muted mb-3">You have not registered for any events yet.</p>
+                    <a href="{{ url_for('events_page') }}" class="btn btn-primary">Browse Events</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

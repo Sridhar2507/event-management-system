@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}U-Vent | College Event Management — Tamil Nadu{% endblock %}
+{% block content %}
+
+<!-- Hero -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="hero-badge">College Event Management Platform · Tamil Nadu</span>
+                <h1 class="mt-3">Discover every campus event across Tamil Nadu with U-Vent.</h1>
+                <p class="lead mt-3">
+                    Browse technical fests, hackathons, cultural programs, sports tournaments and workshops from colleges in Coimbatore, Chennai, Madurai, Trichy and more — all in one place.
+                </p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a href="{{ url_for('events_page') }}" class="btn btn-primary btn-lg">Browse Events</a>
+                    {% if not current_user %}
+                    <a href="{{ url_for('register') }}" class="btn btn-outline-light btn-lg">Create Account</a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="hero-card p-4">
+                    <h4>What U-Vent offers</h4>
+                    <ul class="hero-list">
+                        <li>Events from 50+ colleges across Tamil Nadu</li>
+                        <li>Smart search and city / category filters</li>
+                        <li>One-click student registration workflow</li>
+                        <li>Admin tools for event coordinators</li>
+                        <li>Real-time registration count tracking</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats bar -->
+<div class="container" style="margin-top:-1.5rem; position:relative; z-index:10;">
+    <div class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-number">50+</div>
+            <div class="stat-label">Colleges</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">8</div>
+            <div class="stat-label">Cities</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">100+</div>
+            <div class="stat-label">Events</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">3</div>
+            <div class="stat-label">Categories</div>
+        </div>
+    </div>
+</div>
+
+<!-- Filter panel -->
+<section class="container mt-4">
+    <div class="filter-panel p-4 shadow-sm rounded-4">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label for="searchInput" class="form-label">Search events</label>
+                <input type="text" id="searchInput" class="form-control" placeholder="Title, venue, college…">
+            </div>
+            <div class="col-md-2">
+                <label for="categoryFilter" class="form-label">Category</label>
+                <select id="categoryFilter" class="form-select">
+                    <option value="">All</option>
+                    <option value="Technical">Technical</option>
+                    <option value="Non-Technical">Non-Technical</option>
+                    <option value="Sports">Sports</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label for="eventTypeFilter" class="form-label">Type</label>
+                <select id="eventTypeFilter" class="form-select">
+                    <option value="">All types</option>
+                    <option value="Hackathon">Hackathon</option>
+                    <option value="Workshop">Workshop</option>
+                    <option value="Cultural">Cultural</option>
+                    <option value="Tournament">Tournament</option>
+                    <option value="Symposium">Symposium</option>
+                    <option value="Quiz">Quiz</option>
+                    <option value="Paper Presentation">Paper Presentation</option>
+                    <option value="Dance">Dance</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label for="cityFilter" class="form-label">City</label>
+                <select id="cityFilter" class="form-select">
+                    <option value="">All cities</option>
+                    <option value="Coimbatore">Coimbatore</option>
+                    <option value="Chennai">Chennai</option>
+                    <option value="Madurai">Madurai</option>
+                    <option value="Tiruchirappalli">Trichy</option>
+                    <option value="Salem">Salem</option>
+                    <option value="Vellore">Vellore</option>
+                    <option value="Tirunelveli">Tirunelveli</option>
+                    <option value="Erode">Erode</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label for="dateFilter" class="form-label">Date</label>
+                <input type="date" id="dateFilter" class="form-control">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Events grid -->
+<section class="container mt-4 pb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="section-title mb-1">Upcoming Events</h2>
+            <p class="text-muted mb-0" style="font-size:.85rem;">Showing events from colleges across Tamil Nadu</p>
+        </div>
+        <a href="{{ url_for('events_page') }}" class="btn btn-outline-dark btn-sm">See all →</a>
+    </div>
+    <div id="eventsGrid" class="row g-4" data-empty-message="No events match the current filters."></div>
+</section>
+
+{% endblock %}

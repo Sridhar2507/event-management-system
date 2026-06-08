@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Admin Events | U-Vent{% endblock %}
+{% block content %}
+<section class="container">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h1 class="fw-bold mb-1">Admin Event Management</h1>
+            <p class="text-muted mb-0">Add, edit, delete, and monitor registrations for college events.</p>
+        </div>
+        <a href="{{ url_for('admin_add_event') }}" class="btn btn-primary">Add New Event</a>
+    </div>
+
+    <div class="table-responsive shadow-sm rounded-4 bg-white p-3">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Venue</th>
+                    <th>Registered</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for event in events %}
+                <tr>
+                    <td>
+                        <div class="fw-semibold">{{ event.title }}</div>
+                        <div class="small text-muted">{{ event.event_type }}</div>
+                    </td>
+                    <td>{{ event.category }}</td>
+                    <td>{{ event.date }} {{ event.time }}</td>
+                    <td>{{ event.venue }}</td>
+                    <td>{{ event.registration_count }}</td>
+                    <td class="admin-actions-cell">
+                        <a href="{{ url_for('event_detail', event_id=event.id) }}" class="btn btn-sm btn-outline-secondary">View</a>
+                        <a href="{{ url_for('admin_edit_event', event_id=event.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <a href="{{ url_for('admin_event_registrations', event_id=event.id) }}" class="btn btn-sm btn-outline-success">Registrations</a>
+                        <form method="post" action="{{ url_for('admin_delete_event', event_id=event.id) }}" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this event?');">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center py-4 text-muted">No events available. Add your first event.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

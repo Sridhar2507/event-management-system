@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }} | U-Vent{% endblock %}
+{% block content %}
+<section class="container">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="detail-card p-4 shadow-sm rounded-4 bg-white">
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    <span class="badge text-bg-primary">{{ event.category }}</span>
+                    <span class="badge text-bg-dark">{{ event.event_type }}</span>
+                </div>
+                <h1 class="fw-bold">{{ event.title }}</h1>
+                <p class="text-muted">{{ event.description }}</p>
+
+                <div class="row g-3 mt-2">
+                    <div class="col-md-6"><strong>Date:</strong> {{ event.date }}</div>
+                    <div class="col-md-6"><strong>Time:</strong> {{ event.time }}</div>
+                    <div class="col-md-6"><strong>Venue:</strong> {{ event.venue }}</div>
+                    <div class="col-md-6"><strong>Deadline:</strong> {{ event.registration_deadline or 'Not specified' }}</div>
+                    <div class="col-md-6"><strong>Capacity:</strong> {{ event.max_participants or 'Open' }}</div>
+                    <div class="col-md-6"><strong>Registrations:</strong> {{ event.registration_count }}</div>
+                </div>
+
+                <hr class="my-4">
+                <h4>Rules</h4>
+                <p>{{ event.rules or 'Rules will be announced by the coordinator.' }}</p>
+
+                <h4>Prizes</h4>
+                <p>{{ event.prizes or 'No prize information available.' }}</p>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="detail-card p-4 shadow-sm rounded-4 bg-white">
+                <h4 class="fw-semibold">Registration Status</h4>
+                <p class="text-muted">Reserve your spot quickly if registration is still open.</p>
+
+                {% if current_user %}
+                    {% if already_registered %}
+                    <button class="btn btn-success w-100" disabled>Already Registered</button>
+                    {% else %}
+                    <form method="post" action="{{ url_for('register_for_event', event_id=event.id) }}">
+                        <button type="submit" class="btn btn-primary w-100">Register</button>
+                    </form>
+                    {% endif %}
+                {% else %}
+                <a href="{{ url_for('login', next=request.path) }}" class="btn btn-primary w-100">Login to Register</a>
+                {% endif %}
+
+                <div class="small text-muted mt-3">
+                    Once registered, the event will appear on your profile page.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
